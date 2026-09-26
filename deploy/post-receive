@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+deploy_main=false
+while read -r oldrev newrev refname; do
+    if [[ "$refname" == refs/heads/main && ! "$newrev" =~ ^0+$ ]]; then
+        deploy_main=true
+    fi
+done
+
+if [[ "$deploy_main" != true ]]; then
+    exit 0
+fi
+
+# Serialize deployments and deploy the latest main after acquiring the lock.
+repo_dir=$(git rev-parse --absolute-git-dir)
+exec 9>"$repo_dir/deploy-main.lock"
+flock -x 9
+commit=$(git rev-parse --verify refs/heads/main)
+staging_dir=$(mktemp -d)
+trap 'rm -rf -- "$staging_dir"' EXIT
+
+git archive "$commit" web/ | tar -xf - -C "$staging_dir"
+test -f "$staging_dir/web/index.html"
+test -f "$staging_dir/web/style.css"
+
+echo "Deploying main ($commit) to vfvb-ev.de ..."
+rsync -rltz --chmod=D755,F644 \
+    -e "ssh -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15" \
+    "$staging_dir/web/" \
+    webuser@vfvb-ev.de:/var/www/html/vfvb-ev/web/
+echo "Deployment completed."
