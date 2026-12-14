@@ -1,327 +1,241 @@
 <!doctype html>
 <html lang="de">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Verein für Volkswirtschaftliche Bildung (in Gründung)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VfVB – Verein für Volkswirtschaftliche Bildung (in Gründung)</title>
+<meta name="description" content="Unabhängiges Grundlagenwissen zu Finanzen und Wirtschaft – ohne Produktempfehlung. Gemeinnütziger Verein in Gründung.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="site">
-    <div class="wrap">
-        <div class="brand">Verein für Volkswirtschaftliche Bildung <span class="domain">vfvb-ev.de</span></div>
-        <nav class="site">
-            <a href="#zweck">Zweck</a>
-            <a href="#angebot">Angebot</a>
-            <a href="#unabhaengigkeit">Unabhängigkeit</a>
-            <a href="#mitgliedschaft">Mitgliedschaft</a>
-            <a href="#kontakt">Kontakt</a>
-        </nav>
+<!-- NAVIGATION + HERO -->
+<header class="dark">
+  <nav class="container nav">
+    <a href="#top" class="brand">
+      <span class="brand__mark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1F33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"></path><path d="M15 6h5v5"></path></svg>
+      </span>
+      <span class="brand__name">VfVB<span class="brand__sub">Verein für Volkswirtschaftliche Bildung</span></span>
+    </a>
+    <div class="nav__links">
+      <a href="#zweck">Zweck</a>
+      <a href="#angebot">Angebot</a>
+      <a href="#unabhaengigkeit">Unabhängigkeit</a>
+      <a href="#mitgliedschaft">Mitgliedschaft</a>
+      <a href="#kontakt" class="btn btn--accent btn--small">Mitglied werden</a>
     </div>
+  </nav>
+
+  <div id="top" class="container hero">
+    <div class="hero__text">
+      <span class="badge"><span class="badge__dot"></span>Verein in Gründung · gemeinnützig</span>
+      <h1>Wissen statt<br><span class="accent">Werbung.</span></h1>
+      <p class="hero__lead">Unabhängiges Grundlagenwissen zu Finanzen und Wirtschaft – ohne Produktempfehlung. Für alle, die verstehen wollen, statt sich etwas verkaufen zu lassen.</p>
+      <div class="hero__actions">
+        <a href="#mitgliedschaft" class="btn btn--accent">Gründungsmitglied werden</a>
+        <a href="#angebot" class="btn btn--outline">Was wir vorhaben</a>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card__head">
+        <span class="chart-card__label">Beispiel aus der Erklärreihe</span>
+        <span class="chart-card__topic">Zinseszins</span>
+      </div>
+      <svg viewBox="0 0 420 220" role="img" aria-label="Schematische Kurve: Wachstum mit Zinseszins im Vergleich zu linearem Wachstum">
+        <line x1="20" y1="200" x2="410" y2="200" stroke="#2C4560" stroke-width="1.5"></line>
+        <line x1="20" y1="20" x2="20" y2="200" stroke="#2C4560" stroke-width="1.5"></line>
+        <path d="M20 190 L410 120" stroke="#A9B6C6" stroke-width="2.5" stroke-dasharray="6 6" fill="none"></path>
+        <path d="M20 190 C160 180 280 140 410 30" stroke="#FF7A3D" stroke-width="4" fill="none" stroke-linecap="round"></path>
+        <circle cx="410" cy="30" r="7" fill="#FF7A3D"></circle>
+        <text x="300" y="150" fill="#A9B6C6" font-size="13" font-family="Inter, sans-serif">linear</text>
+        <text x="250" y="70" fill="#FFFFFF" font-size="13" font-family="Inter, sans-serif">mit Zinseszins</text>
+      </svg>
+      <p>Warum kleine Unterschiede über Jahrzehnte groß werden – verständlich erklärt, ohne Fachchinesisch und ohne Produkt am Ende.</p>
+    </div>
+  </div>
 </header>
 
-<section class="hero">
-    <div class="wrap">
-        <p class="motivation">
-            Wirtschaftliche Zusammenhänge zu verstehen ist Voraussetzung dafür, eigenständige Entscheidungen über die
-            eigene finanzielle Lage zu treffen – und dafür, wirtschaftspolitische Debatten beurteilen zu können. Finanz-
-            und Wirtschaftsbildung hilft: Sie stärkt die individuelle Unabhängigkeit und die
-            Urteilsfähigkeit in einer demokratischen Gesellschaft.
-        </p>
-        <span class="status-pill"><span class="dot"></span>Verein in Gründung</span>
-        <h1>Unabhängiges Grundlagenwissen zu Finanzen und Wirtschaft – ohne Produktempfehlung.</h1>
-        <p class="lede">
-            Der Verein für Volkswirtschaftliche Bildung befindet sich in Gründung. Ziel ist eine
-            gemeinnützige, produkt- und anbieterneutrale Bildungsarbeit, die Grundlagenwissen für
-            die Allgemeinheit zugänglich macht.
-        </p>
-
-        <div class="fact-grid">
-            <div class="fact">
-                <div class="k">Status</div>
-                <div class="v">In Gründung – Satzung liegt im Entwurf vor, Vorabprüfung nach § 60a AO beim Finanzamt
-                    erfolgreich
-                </div>
-            </div>
-            <div class="fact">
-                <div class="k">Rechtsform</div>
-                <div class="v">Eingetragener Verein (e. V.), gemeinnützig im Sinne der Abgabenordnung</div>
-            </div>
-            <div class="fact">
-                <div class="k">Zweck</div>
-                <div class="v">Förderung der Volksbildung gemäß § 52 Abs. 2 Satz 1 Nr. 7 AO im Bereich Finanz- und
-                    Wirtschaftswissen
-                </div>
-            </div>
-            <div class="fact">
-                <div class="k">Kernprinzip</div>
-                <div class="v">Keine individuelle Anlageberatung, keine Produkt- oder Anbieterempfehlung</div>
-            </div>
-        </div>
-
-        <div class="cta-row">
-            <a class="btn primary" href="#kontakt">Kontakt aufnehmen</a>
-            <a class="btn secondary" href="#zweck">Zweck &amp; Satzung im Detail</a>
-        </div>
-    </div>
+<!-- KENNZAHLEN -->
+<section class="facts">
+  <div class="container facts__grid">
+    <div><div class="fact__value">0</div><div class="fact__label">Produktempfehlungen. Nie.</div></div>
+    <div><div class="fact__value">100 %</div><div class="fact__label">gemeinnützig und anbieterneutral</div></div>
+    <div><div class="fact__value">1× jährlich</div><div class="fact__label">legen wir alle Geldgeber offen</div></div>
+  </div>
 </section>
 
-<section class="detail anchor-offset" id="zweck">
-    <div class="wrap">
-        <div class="section-kicker">§ 2 der Satzung</div>
-        <h2>Zweck des Vereins</h2>
-        <p><a href="assets/Satzung-v2.pdf">Satzungsentwurf (PDF)</a></p>
-        <p class="lead-p">
-            Der Verein verfolgt ausschließlich und unmittelbar gemeinnützige Zwecke im Sinne des
-            Abschnitts „Steuerbegünstigte Zwecke" der Abgabenordnung. Zweck ist die Förderung der
-            Volksbildung nach § 52 Abs. 2 Satz 1 Nr. 7 AO – insbesondere die Vermittlung von
-            unabhängigem, produkt- und anbieterneutralem Grundlagenwissen über Finanzinstrumente
-            und wirtschaftliche Zusammenhänge an die Allgemeinheit.
-        </p>
-        <p>Der Satzungszweck wird insbesondere verwirklicht durch:</p>
-        <ul class="plain">
-            <li>Unentgeltliche oder lediglich gegen Kostenerstattung angebotene Vorträge, Seminare und Webinare zu
-                Themen der Finanz- und Wirtschaftsbildung
-            </li>
-            <li>Erstellung und kostenfreie Bereitstellung von Informationsmaterialien und digitalen Bildungsmedien zu
-                Finanzprodukten und Finanzmärkten
-            </li>
-            <li>Förderung der ökonomischen Eigenverantwortung und Risikoeinschätzung in der Bevölkerung durch
-                allgemeinverständliche, unabhängige Aufklärungsarbeit
-            </li>
-        </ul>
-        <div class="disclaimer-box">
-            <strong>Klarstellung:</strong> Die Bildungsarbeit des Vereins ist ausschließlich
-            allgemeiner Natur. Individuelle Anlageberatung, Anlagevermittlung, Abschlussvermittlung
-            sowie die Empfehlung oder der Vertrieb konkreter Finanzprodukte im Sinne des KWG oder
-            WpHG finden nicht statt und sind mit Zweck und Tätigkeit des Vereins unvereinbar.
-        </div>
+<!-- ZWECK -->
+<section id="zweck" class="container split purpose">
+  <div class="split__narrow">
+    <div class="eyebrow">Unser Zweck</div>
+    <h2 class="h2">Finanzwissen gehört nicht in die Verkaufsabteilung.</h2>
+  </div>
+  <div class="split__wide purpose__body">
+    <p class="lead">Wer sich über Geld, Zinsen oder Wirtschaft informieren will, landet schnell bei Angeboten, die am Ende etwas verkaufen wollen. Wir wollen das Gegenteil: verständliche, fundierte Grundlagen – frei zugänglich und ohne Interessenkonflikt.</p>
+    <div class="pillars">
+      <div class="pillar"><h3>Verstehen</h3><span>Zusammenhänge statt Tipps.</span></div>
+      <div class="pillar"><h3>Einordnen</h3><span>Nachrichten und Begriffe selbst bewerten.</span></div>
+      <div class="pillar"><h3>Entscheiden</h3><span>Selbst – ohne Anlageberatung.</span></div>
     </div>
+  </div>
+  <p class="lead">Wirtschaftliche Zusammenhänge zu verstehen ist Voraussetzung dafür, eigenständige Entscheidungen über die eigene finanzielle Lage und Zukunft zu treffen – und dafür, wirtschaftspolitische Debatten beurteilen zu können. Finanz- und Wirtschaftsbildung hilft: Sie stärkt die individuelle Unabhängigkeit und die Urteilsfähigkeit in einer demokratischen Gesellschaft</p>
 </section>
 
-<section class="detail anchor-offset" id="zielgruppen">
-    <div class="wrap">
-        <div class="section-kicker">Für wen</div>
-        <h2>Zielgruppen</h2>
-        <div class="two-col">
-            <div class="card">
-                <h3>Bildungsinteressierte Allgemeinheit</h3>
-                <p>Menschen ohne wirtschaftliches Vorwissen, die verständliches Grundlagenwissen zu Finanz- und
-                    Wirtschaftsthemen suchen.</p>
-            </div>
-            <div class="card">
-                <h3>Multiplikatoren</h3>
-                <p>Volkshochschulen, Verbraucherzentralen, Lehrer und Wirtschaftsjournalisten als Partner für
-                    Reichweite und Vermittlung.</p>
-            </div>
-            <div class="card">
-                <h3>Fördermittelgeber &amp; Sponsoren</h3>
-                <p>Institutionen und Unternehmen, die die Bildungsarbeit unterstützen, ohne Einfluss auf Inhalte oder
-                    Produktnennungen zu nehmen.</p>
-            </div>
-            <div class="card">
-                <h3>Zukünftige Mitglieder</h3>
-                <p>Personen und Organisationen, die den Verein als Trägerbasis mittragen möchten.</p>
-            </div>
-        </div>
+<!-- ANGEBOT -->
+<section id="angebot" class="offer">
+  <div class="container offer__inner">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Angebot</div>
+        <h2 class="h2">Kostenlos. Regelmäßig.<br>Auf Augenhöhe.</h2>
+      </div>
+      <p>Geplante Formate für den Start – dort, wo Menschen sich ohnehin informieren.</p>
     </div>
+    <div class="cards">
+      <div class="card">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B8410F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"></path><path d="M8 7h6M8 11h6"></path></svg>
+        <h3>Erklärreihen</h3>
+        <p>Grundlagen Schritt für Schritt – von Inflation bis Kapitalmarkt.</p>
+      </div>
+      <div class="card">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B8410F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+        <h3>Live-Webinare</h3>
+        <p>Kostenlos, mit Raum für Ihre Fragen.</p>
+      </div>
+      <div class="card">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B8410F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg>
+        <h3>Kurzvideos</h3>
+        <p>Jede Woche ein Begriff, kurz und klar erklärt.</p>
+      </div>
+      <div class="card">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B8410F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"></path></svg>
+        <h3>Gastbeiträge</h3>
+        <p>Fundierte Texte für Medien und Partner.</p>
+      </div>
+    </div>
+    <div class="channels">
+      <span class="channels__label">Zu finden auf:</span>
+      <span class="chip">LinkedIn</span>
+      <span class="chip">YouTube &amp; Podcast</span>
+      <span class="chip">Instagram &amp; TikTok</span>
+      <span class="chip">Newsletter</span>
+      <span class="chip">Kooperationen mit VHS &amp; Verbraucherzentralen (geplant)</span>
+    </div>
+  </div>
 </section>
 
-<section class="detail anchor-offset" id="angebot">
-    <div class="wrap">
-        <div class="section-kicker">Geplantes Angebot</div>
-        <h2>Formate und Kanäle</h2>
-        <p class="lead-p">Der Aufbau erfolgt schrittweise über die ersten Monate nach Gründung, mit Priorität auf
-            bestehenden Multiplikatoren gegenüber eigenständigem Reichweitenaufbau.</p>
-        <div class="two-col">
-            <div>
-                <h3 class="format-heading">Formate</h3>
-                <ul class="plain">
-                    <li>Erklär-Reihe zu wirtschaftlichen Grundbegriffen</li>
-                    <li>Kostenlose Live-Webinare mit Aufzeichnung</li>
-                    <li>Wöchentliches Kurzvideo-Format</li>
-                    <li>Gastbeiträge bei Partnermedien und Verbraucherzentralen</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="format-heading">Kanäle</h3>
-                <ul class="plain">
-                    <li>LinkedIn – Fachpublikum und Multiplikatoren</li>
-                    <li>YouTube / Podcast – Erklärformate</li>
-                    <li>Instagram / TikTok – jüngere Zielgruppe</li>
-                    <li>Newsletter und Kooperationen mit VHS / Verbraucherzentralen</li>
-                </ul>
-            </div>
-        </div>
+<!-- UNABHÄNGIGKEIT -->
+<section id="unabhaengigkeit" class="dark">
+  <div class="container split independence">
+    <div class="split__narrow">
+      <div class="eyebrow">Unabhängigkeit</div>
+      <h2 class="h2">Unsere Inhalte sind nicht käuflich.</h2>
+      <p class="lead">Spenden und Sponsoring sind willkommen – Einfluss auf Inhalte nicht. Dafür gelten drei klare Regeln – ohne Ausnahme.</p>
+      <a href="assets/Satzung-v2.pdf" download class="btn btn--outline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>Satzungsentwurf herunterladen (PDF)</a>
     </div>
+    <div class="split__wide rules">
+      <div class="rule">
+        <span class="rule__num">01</span>
+        <div><h3>Keine Anlageberatung</h3><p>Wir erklären Prinzipien – keine individuellen Empfehlungen.</p></div>
+      </div>
+      <div class="rule">
+        <span class="rule__num">02</span>
+        <div><h3>Kein Geld für Produktnennungen</h3><p>Zuwendungen, die an Produkte geknüpft sind, lehnen wir ab.</p></div>
+      </div>
+      <div class="rule">
+        <span class="rule__num">03</span>
+        <div><h3>Volle Transparenz</h3><p>Alle Geldgeber veröffentlichen wir einmal im Jahr.</p></div>
+      </div>
+    </div>
+    <p class="lead">Der Verein verfolgt ausschließlich und unmittelbar gemeinnützige Zwecke im Sinne des Abschnitts „Steuerbegünstigte Zwecke" der Abgabenordnung. Zweck ist die Förderung der Volksbildung nach § 52 Abs. 2 Satz 1 Nr. 7 AO – insbesondere die Vermittlung von unabhängigem, produkt- und anbieterneutralem Grundlagenwissen über Finanzinstrumente und wirtschaftliche Zusammenhänge an die Allgemeinheit. </p>
+  </div>
 </section>
 
-<section class="detail anchor-offset" id="unabhaengigkeit">
-    <div class="wrap">
-        <div class="section-kicker">§ 7 der Satzung</div>
-        <h2>Unabhängigkeit, Spenden und Sponsoring</h2>
-        <p class="lead-p">
-            Der Verein nimmt Spenden, Fördermittel und Sponsoringleistungen entgegen, sofern damit
-            keine Einflussnahme auf Inhalt, Referentenauswahl oder Ausrichtung der Bildungsarbeit
-            verbunden ist. Zuwendungen, die an die Nennung, Empfehlung oder Bewerbung bestimmter
-            Finanzprodukte oder -dienstleister geknüpft sind, werden nicht angenommen.
-        </p>
-        <ul class="plain">
-            <li>Zuwendungen einzelner Unternehmen der Finanzbranche unterliegen einer vom Vorstand festzulegenden
-                Obergrenze
-            </li>
-            <li>Der Verein veröffentlicht seine Zuwendungsgeber in geeigneter Form, insbesondere im Rahmen eines
-                jährlichen Transparenzberichts
-            </li>
-        </ul>
+<!-- GRÜNDUNGSFORTSCHRITT -->
+<section class="container progress">
+  <div>
+    <div class="eyebrow">Gründung</div>
+    <h2 class="h2">So weit sind wir.</h2>
+  </div>
+  <div class="steps">
+    <div class="step step--done">
+      <span class="step__status">✓ Erledigt</span>
+      <h3>Satzung</h3>
+      <span class="step__text">Entwurf liegt vor, rechtlich geprüft</span>
+      <a href="assets/Satzung-v2.pdf" download class="step__link">Satzungsentwurf (PDF) ↓</a>
     </div>
+    <div class="step step--done">
+      <span class="step__status">✓ Erledigt</span>
+      <h3>Vorabprüfung</h3>
+      <span class="step__text">Finanzamt, § 60a AO – erfolgreich</span>
+    </div>
+    <div class="step step--next">
+      <span class="step__status">Als Nächstes</span>
+      <h3>Gründungsversammlung</h3>
+      <span class="step__text">Mit allen Gründungsmitgliedern</span>
+    </div>
+    <div class="step">
+      <span class="step__status">Ausstehend</span>
+      <h3>Registereintragung</h3>
+      <span class="step__text">Vereinsregister</span>
+    </div>
+    <div class="step">
+      <span class="step__status">Geplant</span>
+      <h3>Start</h3>
+      <span class="step__text">In den ersten Monaten nach Gründung</span>
+    </div>
+  </div>
 </section>
 
-<section class="detail anchor-offset" id="mitgliedschaft">
-    <div class="wrap">
-        <div class="section-kicker">§ 8 der Satzung</div>
-        <h2>Mitgliedschaft</h2>
-        <p class="lead-p">
-            Mitglied kann jede natürliche und juristische Person werden, die die Zwecke des Vereins
-            unterstützt. Über den schriftlichen Aufnahmeantrag entscheidet der Vorstand; ein
-            Aufnahmeanspruch besteht nicht. Höhe und Fälligkeit des Jahresbeitrags regelt eine
-            gesondert von der Mitgliederversammlung zu beschließende Beitragsordnung.
-        </p>
-        <div class="disclaimer-box">
-            <strong>Hinweis:</strong> Eine Mitgliedschaft ist erst nach Eintragung des Vereins und
-            Beschluss der Beitragsordnung durch die Mitgliederversammlung möglich. Interessenten
-            können sich vorab unverbindlich melden.
-        </div>
+<!-- MITGLIEDSCHAFT -->
+<section id="mitgliedschaft" class="container membership">
+  <div class="membership__box">
+    <div class="membership__text">
+      <div class="eyebrow">Mitgliedschaft</div>
+      <h2 class="h2">Sieben Stühle.<br>Fünf sind noch frei.</h2>
+      <p class="lead">Für die Gründung suchen wir Menschen, die finanzielle Bildung unabhängig machen wollen – ob aus Wirtschaft, Lehre, Recht, Medien oder einfach aus Überzeugung.</p>
+      <a href="#kontakt" class="btn btn--ink">Einen Platz einnehmen</a>
     </div>
+    <div class="seats">
+      <div class="seat seat--taken">
+        <span class="seat__avatar">RF</span>
+        <span class="seat__name">Rainer Feike</span>
+        <span class="seat__role">Eng. Director Banking</span>
+      </div>
+      <div class="seat seat--taken">
+        <span class="seat__avatar">CF</span>
+        <span class="seat__name">Christiane Feike</span>
+        <span class="seat__role">Volljuristin</span>
+      </div>
+      <a href="#kontakt" class="seat seat--open"><span class="seat__plus">+</span><span class="seat__cta">Ihr Platz?</span></a>
+      <a href="#kontakt" class="seat seat--open"><span class="seat__plus">+</span><span class="seat__cta">Ihr Platz?</span></a>
+      <a href="#kontakt" class="seat seat--open"><span class="seat__plus">+</span><span class="seat__cta">Ihr Platz?</span></a>
+      <a href="#kontakt" class="seat seat--open"><span class="seat__plus">+</span><span class="seat__cta">Ihr Platz?</span></a>
+      <a href="#kontakt" class="seat seat--open"><span class="seat__plus">+</span><span class="seat__cta">Ihr Platz?</span></a>
+    </div>
+  </div>
 </section>
 
-<section class="detail anchor-offset" id="status">
-    <div class="wrap">
-        <div class="section-kicker">Gründungsfortschritt</div>
-        <h2>Status und nächste Schritte</h2>
-        <p class="lead-p">Die Gründung erfolgt in mehreren aufeinanderfolgenden Schritten:</p>
-        <div class="table-scroll">
-            <table class="roadmap">
-                <thead>
-                <tr>
-                    <th>Schritt</th>
-                    <th>Inhalt</th>
-                    <th>Status</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>Satzung</td>
-                    <td>Entwurf gemäß Mustersatzung nach Anlage 1 zu § 60 AO, ergänzt um Unabhängigkeitsregelung</td>
-                    <td>Entwurf vorliegend, rechtliche Prüfung abgeschlossen</td>
-                </tr>
-                <tr>
-                    <td>Vorabprüfung</td>
-                    <td>Antrag auf Vorabprüfung der Gemeinnützigkeit nach § 60a AO beim zuständigen Finanzamt</td>
-                    <td>Erfolgreich abgeschlossen</td>
-                </tr>
-                <tr>
-                    <td>Gründungsversammlung</td>
-                    <td>Beschluss der Satzung, Wahl des Vorstands</td>
-                    <td>Ausstehend</td>
-                </tr>
-                <tr>
-                    <td>Registereintragung</td>
-                    <td>Eintragung ins Vereinsregister, Erwerb der Rechtsfähigkeit</td>
-                    <td>Ausstehend</td>
-                </tr>
-                <tr>
-                    <td>Markteinführung</td>
-                    <td>Website, Content-Formate, erste Kooperationen mit VHS und Verbraucherzentralen</td>
-                    <td>Geplant für die ersten Monate nach Gründung</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-        <h3 id="gruendungsmitglieder" class="founding-members-heading">Gründungsmitglieder – Stand 09/2026</h3>
-        <div class="table-scroll">
-            <table class="roadmap" aria-labelledby="gruendungsmitglieder">
-                <thead>
-                <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col">Beruf / Funktion</th>
-                    <th scope="col">LinkedIn</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>Rainer Feike</td>
-                    <td>Engineering Tribelead</td>
-                    <td><a href="https://www.linkedin.com/in/rainer-feike/">LinkedIn</a></td>
-                </tr>
-                <tr>
-                    <td>Christiane Feike</td>
-                    <td>Volljuristin</td>
-                    <td><a href="https://www.linkedin.com/in/christiane-feike-0b7927227/">LinkedIn</a></td>
-                </tr>
-                <tr>
-                    <td>Weiteres Gründungsmitglied 1</td>
-                    <td>Noch offen</td>
-                    <td>–</td>
-                </tr>
-                <tr>
-                    <td>Weiteres Gründungsmitglied 2</td>
-                    <td>Noch offen</td>
-                    <td>–</td>
-                </tr>
-                <tr>
-                    <td>Weiteres Gründungsmitglied 3</td>
-                    <td>Noch offen</td>
-                    <td>–</td>
-                </tr>
-                <tr>
-                    <td>Weiteres Gründungsmitglied 4</td>
-                    <td>Noch offen</td>
-                    <td>–</td>
-                </tr>
-                <tr>
-                    <td>Weiteres Gründungsmitglied 5</td>
-                    <td>Noch offen</td>
-                    <td>–</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
+<!-- KONTAKT + FOOTER -->
+<footer id="kontakt" class="dark">
+  <div class="container contact">
+    <div class="contact__head">
+      <h2>Lust, mitzumachen? <span class="accent">Schreiben Sie uns.</span></h2>
+      <a href="mailto:info@vfvb-ev.de" class="btn btn--accent btn--large">info@vfvb-ev.de</a>
     </div>
-</section>
-
-<section class="detail anchor-offset" id="kontakt">
-    <div class="wrap">
-        <div class="section-kicker">Kontakt</div>
-        <h2>Interesse oder Rückfragen</h2>
-        <p class="lead-p">
-            Für Rückfragen, Kooperationsanfragen oder Interesse an einer künftigen Mitgliedschaft
-            steht der Vorstand in Gründung zur Verfügung.
-        </p>
-        <div class="cta-row">
-            <a class="btn primary" href="mailto:info@vfvb-ev.de">info@vfvb-ev.de</a>
-        </div>
+    <div class="footer-bar">
+      <span>Verein für Volkswirtschaftliche Bildung (in Gründung)</span>
+      <div class="footer-bar__links">
+        <a href="assets/Satzung-v2.pdf" download>Satzung (PDF)</a>
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+      </div>
     </div>
-</section>
-
-<footer class="site">
-    <div class="wrap">
-        <div class="foot-row">
-            <div>© 2026 Verein für Volkswirtschaftliche Bildung (in Gründung)</div>
-            <div>vfvb-ev.de · volkswirtschaftliche-bildung.de</div>
-        </div>
-        <p class="footer-note">
-            Diese Seite dient der vorläufigen Information über den in Gründung befindlichen Verein.
-            Angaben zu Satzung, Zweck und Rechtsform stehen unter dem Vorbehalt der Beschlussfassung
-            durch die Gründungsversammlung, der Vorabprüfung durch das Finanzamt und der Eintragung
-            ins Vereinsregister. Ein vollständiges Impressum wird mit Abschluss der Gründung ergänzt.
-        </p>
-    </div>
+    <p class="disclaimer">Diese Seite dient der vorläufigen Information über den in Gründung befindlichen Verein. Angaben zu Satzung, Zweck und Rechtsform stehen unter dem Vorbehalt der Beschlussfassung durch die Gründungsversammlung, der Vorabprüfung durch das Finanzamt und der Eintragung ins Vereinsregister. Ein vollständiges Impressum wird mit Abschluss der Gründung ergänzt.</p>
+  </div>
 </footer>
 
 </body>

@@ -1,0 +1,16 @@
+VfVB Webseite – Neuentwurf
+==========================
+
+index.html   Startseite (nur Struktur und Inhalt)
+style.css    Alle Styles – Farben und Schriften zentral als CSS-Variablen in :root
+
+Hochladen: index.html und style.css gemeinsam ins Web-Root von www.vfvb-ev.de legen.
+Der Satzungs-Link zeigt relativ auf assets/Satzung-v2.pdf –
+die bestehende Datei auf dem Server bleibt also einfach liegen.
+
+Noch offen:
+- Impressum- und Datenschutz-Links (aktuell href="#") auf die echten Seiten setzen.
+- Google Fonts werden von Google geladen. Für DSGVO-Konformität ggf. lokal einbinden
+  (Bricolage Grotesque, Inter) und den <link> im <head> ersetzen.
+- Akzentfarbe: --accent in style.css ändern (plus die zwei #FF7A3D in der
+  Zinseszins-Grafik in index.html).
