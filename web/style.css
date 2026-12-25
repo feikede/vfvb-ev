@@ -127,6 +127,25 @@ a:hover { color: var(--ink); }
 .channels__label { color: var(--text); margin-right: 6px; }
 .chip { background: #FFFFFF; border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; }
 
+/* ---------- Themen (Unterbereich im Angebot) ---------- */
+.topics { display: flex; flex-direction: column; gap: 20px; border-top: 1px solid var(--border); padding-top: 48px; }
+.topics__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; }
+.topics__head h3 { font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+.topics__head p { max-width: 460px; font-size: 17px; line-height: 1.6; color: var(--text); }
+.topics__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.topic { background: #FFFFFF; border-radius: 20px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.topic__text { flex: 1 1 320px; min-width: 0; }
+.topic h4 { font-family: var(--font-head); font-size: 22px; font-weight: 700; margin: 0 0 4px; }
+.topic p { font-size: 16px; line-height: 1.55; color: var(--text); }
+.topic__links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.topic__status { font-size: 13px; font-weight: 600; color: var(--muted); margin-right: 6px; }
+.topic--inactive { background: transparent; border: 2px dashed var(--text-faint); }
+.topic--inactive h4 { color: var(--muted); }
+.btn--line { border: 1.5px solid var(--ink); color: var(--ink); padding: 10.5px 18.5px; }
+.btn--line:hover { color: var(--ink); }
+.btn--disabled { border: 1.5px dashed var(--text-faint); color: var(--muted); padding: 10.5px 18.5px; cursor: not-allowed; }
+.btn--disabled:hover { transform: none; opacity: 1; }
+
 /* ---------- Unabhängigkeit ---------- */
 .independence { padding-top: 112px; padding-bottom: 112px; }
 .independence .split__narrow { display: flex; flex-direction: column; gap: 20px; }
