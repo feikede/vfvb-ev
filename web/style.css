@@ -195,3 +195,122 @@ h1, h2, h3 { hyphens: auto; overflow-wrap: break-word; }
 
 /* Vorbehaltshinweis im Footer */
 .disclaimer { font-size: 13px; line-height: 1.6; color: var(--text-faint); max-width: 820px; margin-top: -40px; }
+
+/* =========================================================
+   Vertiefungsseiten (Lernmodule), z. B. staatsanleihen-vertiefung.html
+   Präfix lm- = Lernmodul. Nutzt Farben, Schriften, Navigation,
+   Buttons, .chart-card, .pillar, .card, .rule und Footer von oben.
+   ========================================================= */
+.lm { color: var(--ink); line-height: 1.6; }
+.lm svg { display: block; width: 100%; }
+.lm svg text { font-family: var(--font-body); }
+.lm-section { padding-top: 112px; padding-bottom: 112px; }
+.lm-soft { background: var(--bg-soft); }
+.lm-body { display: flex; flex-direction: column; gap: 16px; }
+.lm-body p, .lm-text { font-size: 17px; line-height: 1.6; color: var(--text); max-width: 68ch; }
+.dark .lm-body p, .dark .lm-text { color: var(--text-light); }
+.lm-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px; margin-top: 48px; }
+.lm-note { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.dark .lm-note, .chart-card .lm-note { color: var(--text-faint); }
+.lm-card--line { border: 1px solid var(--border); }
+.lm-soft .pillar { background: #FFFFFF; }
+
+/* Hero */
+.lm-hero h1 { font-size: clamp(40px, 5vw, 64px); }
+.lm h1, .lm .h2, .lm .contact h2 { hyphens: manual; }
+.lm-big { font-family: var(--font-head); font-size: 56px; font-weight: 800; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.lm-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; color: var(--text-light); }
+
+/* Inhaltsnavigation */
+.lm-toc { background: #FFFFFF; border-bottom: 1px solid var(--border); z-index: 5; }
+.lm-toc__links { display: flex; gap: 6px; padding-top: 10px; padding-bottom: 10px; overflow-x: auto; white-space: nowrap; }
+.lm-toc__links a { flex: none; text-decoration: none; color: var(--text); font-size: 15px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); }
+.lm-toc__links a:hover { border-color: var(--accent-text); color: var(--accent-text); }
+@media (min-width: 900px) { .lm-toc { position: sticky; top: 0; } html { scroll-padding-top: 72px; } }
+
+/* Formularelemente der Rechner */
+.lm-form label { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 6px; }
+.lm-form input[type=range] { width: 100%; height: 44px; accent-color: var(--accent); }
+.lm-form input[type=number], .lm-form select { font: 16px var(--font-body); min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: #FFFFFF; color: var(--ink); box-sizing: border-box; }
+.chart-card.lm-form input[type=number], .chart-card.lm-form select { background: var(--ink); color: #FFFFFF; border-color: var(--line-dark); }
+.chart-card.lm-form label { color: #FFFFFF; }
+.lm-form :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lm-out { font-variant-numeric: tabular-nums; }
+
+/* Nummerierte Schritte und Merkkasten */
+.lm-steps { display: flex; flex-direction: column; gap: 14px; }
+.lm-step { display: flex; gap: 16px; align-items: flex-start; }
+.lm-step__num { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 800; font-size: 20px; }
+.lm-step p { margin-top: 9px; font-size: 16px; line-height: 1.55; color: var(--text); }
+.lm-key { background: var(--accent); color: var(--ink); border-radius: 20px; padding: 22px 26px; font-weight: 500; line-height: 1.5; }
+.lm-key strong { display: block; font-family: var(--font-head); font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+
+/* Stückzinsen */
+.lm-share { position: relative; height: 56px; border-radius: 12px; background: var(--bg-soft); overflow: hidden; margin: 18px 0 6px; }
+.lm-share__bar { position: absolute; top: 0; bottom: 0; left: 0; background: var(--accent); }
+.lm-share__text { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-weight: 600; font-size: 14px; }
+.lm-share__labels { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.lm-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 14px; margin: 6px 0; }
+.lm-tile { background: var(--bg-soft); border-radius: 16px; padding: 16px 18px; }
+.lm-tile small { display: block; font-size: 13px; color: var(--muted); }
+.lm-tile strong { display: block; font-family: var(--font-head); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lm-tile--accent strong { color: var(--accent-text); }
+
+/* Balken (Laufzeiten, Ländervergleich) */
+.lm-bars { display: flex; flex-direction: column; gap: 12px; }
+.lm-bar { display: grid; grid-template-columns: 76px minmax(0, 1fr) 72px; gap: 12px; align-items: center; font-size: 15px; }
+.lm-bar__track { height: 28px; background: var(--bg-soft); border-radius: 8px; overflow: hidden; }
+.lm-bar__fill { display: block; height: 100%; background: var(--accent); }
+.lm-bar__val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lm-bar--country { grid-template-columns: 130px minmax(0, 1fr) 86px; gap: 14px; }
+.lm-bar--country .lm-bar__track { height: 34px; background: #FFFFFF; }
+.lm-bar--country .lm-bar__fill { background: var(--ink); }
+.lm-bar--country .lm-bar__val { font-family: var(--font-head); font-size: 22px; }
+.lm-bar__name { font-weight: 600; }
+.lm-bar__name small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+
+/* Ratingskala */
+.lm-ladder { display: flex; flex-direction: column; gap: 6px; }
+.lm-rung { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; }
+.lm-rung b { font-family: var(--font-head); font-size: 17px; text-align: center; border-radius: 10px; padding: 8px 0; background: var(--bg-soft); }
+.lm-rung--ig b { background: var(--ink); color: #FFFFFF; }
+.lm-rung span { font-size: 14px; color: var(--muted); }
+.lm-rung em { font-style: normal; font-weight: 600; color: var(--accent-text); }
+.lm-cut { border-top: 2px dashed var(--accent); margin: 8px 0; padding-top: 6px; font-size: 13px; font-weight: 600; color: var(--accent-text); }
+
+/* Währungsrechner */
+.lm-calc { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; font-size: 15px; color: var(--text-light); }
+.lm-calc div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line-dark); padding-bottom: 8px; }
+.lm-calc div:last-child { border: 0; font-weight: 600; font-size: 17px; color: #FFFFFF; }
+
+/* Tabelle */
+.lm-table { border-collapse: collapse; width: 100%; font-size: 15px; color: var(--text); }
+.lm-table th, .lm-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.lm-table th { font-weight: 600; color: var(--ink); }
+
+/* Zeitleiste */
+.lm-timeline { display: flex; flex-direction: column; }
+.lm-event { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 16px 0; border-top: 1px solid var(--line-dark); }
+.lm-event b { font-family: var(--font-head); font-size: 18px; color: var(--accent); }
+.lm-event p { font-size: 15px; line-height: 1.55; color: var(--text-light); }
+.dark .card { background: var(--ink-2); border: 1px solid var(--line-dark); }
+.dark .card h3 { color: #FFFFFF; }
+.dark .card p { color: var(--text-light); }
+
+/* Quellen */
+.lm-sources { font-size: 13px; line-height: 1.5; color: var(--text-faint); columns: 2 320px; column-gap: 40px; padding-left: 18px; margin: 16px 0 0; }
+.lm-sources li { margin-bottom: 8px; break-inside: avoid; }
+.lm-sources a { color: var(--text-light); }
+
+@media (max-width: 640px) {
+  .lm-section { padding-top: 72px; padding-bottom: 72px; }
+  .lm-big { font-size: 44px; }
+  .lm-bar--country { grid-template-columns: 112px minmax(0, 1fr) 72px; gap: 10px; }
+  .lm-bar--country .lm-bar__val { font-size: 18px; }
+  .lm-table { font-size: 13px; }
+  .lm-table--stack thead { display: none; }
+  .lm-table--stack tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .lm-table--stack td { display: flow-root; border: 0; padding: 3px 0 3px 8em; }
+  .lm-table--stack td::before { content: attr(data-l); float: left; width: 7.5em; margin-left: -8em; font-weight: 600; color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
