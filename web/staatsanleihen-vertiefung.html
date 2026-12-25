@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staatsanleihen – Vertiefung | VfVB</title>
+<meta name="description" content="Vertiefung zu Staatsanleihen: Kursbildung an der Börse, Stückzinsen, Laufzeiten, Ratings, Währungsrisiko, Renditen im Ländervergleich und die Griechenlandkrise. Mit Rechnern zum Ausprobieren.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lm">
+
+<!-- NAVIGATION + HERO -->
+<header class="dark">
+  <nav class="container nav">
+    <a href="index.html" class="brand">
+      <span class="brand__mark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1F33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"></path><path d="M15 6h5v5"></path></svg>
+      </span>
+      <span class="brand__name">VfVB<span class="brand__sub">Verein für Volkswirtschaftliche Bildung</span></span>
+    </a>
+    <div class="nav__links">
+      <a href="index.html">Startseite</a>
+      <a href="index.html#mitgliedschaft" class="btn btn--accent btn--small">Mitglied werden</a>
+    </div>
+  </nav>
+
+  <div class="container hero lm-hero">
+    <div class="hero__text">
+      <span class="badge"><span class="badge__dot"></span>Vertiefung zum Karussell „Staatsanleihen“</span>
+      <h1>Was den Preis einer Staatsanleihe <span class="accent">bewegt.</span></h1>
+      <p class="hero__lead">Im Karussell ging es um das Grundprinzip: Sie leihen dem Staat Geld, erhalten Zinsen und am Ende Ihr Geld zurück. Hier geht es weiter – mit Börsenkursen, Laufzeiten, Ratings, Währungen und einem Blick nach Griechenland.</p>
+    </div>
+    <div class="chart-card lm-form">
+      <div class="chart-card__head">
+        <span class="chart-card__label">Ausprobieren: die Zins-Kurs-Wippe</span>
+        <span class="chart-card__topic">Anleihe mit 3 % Kupon</span>
+      </div>
+      <svg id="wippe" viewBox="0 0 420 210" role="img" aria-label="Wippe: Steigt der Marktzins, sinkt der Kurs"></svg>
+      <div class="lm-result"><span class="lm-big" id="kurs">100,00 %</span><span>Kurs der alten Anleihe</span></div>
+      <div>
+        <label for="mz">Zins für neue Anleihen: <span class="lm-out" id="mzv">3,0 %</span></label>
+        <input id="mz" type="range" min="0.5" max="7" step="0.1" value="3">
+        <label for="lz">Restlaufzeit</label>
+        <select id="lz"><option value="2">2 Jahre</option><option value="5">5 Jahre</option><option value="10" selected>10 Jahre</option><option value="30">30 Jahre</option></select>
+      </div>
+      <p class="lm-note">Vereinfachte Rechnung mit jährlicher Zinszahlung, ohne Kosten und Steuern.</p>
+    </div>
+  </div>
+</header>
+
+<!-- INHALTSNAVIGATION -->
+<nav class="lm-toc" aria-label="Inhalt">
+  <div class="container lm-toc__links">
+    <a href="#begriffe">Begriffe</a><a href="#kurs">Kurs an der Börse</a><a href="#stueckzinsen">Stückzinsen</a><a href="#laufzeit">Laufzeiten</a><a href="#rating">Ratings</a><a href="#waehrung">Währungsrisiko</a><a href="#laender">Ländervergleich</a><a href="#griechenland">Griechenland</a><a href="#merke">Merke</a>
+  </div>
+</nav>
+
+<!-- 1 BEGRIFFE -->
+<section id="begriffe" class="lm-section">
+  <div class="container lm-body">
+    <div>
+      <div class="eyebrow">Schritt 1 · Das Werkzeug</div>
+      <h2 class="h2">Vier Begriffe, die Sie brauchen.</h2>
+    </div>
+    <p>Alles Weitere baut auf diesen vier Begriffen auf. Als Beispiel dient eine Anleihe über 100 € mit 3 % Zinsen und zehn Jahren Laufzeit.</p>
+    <div class="pillars" style="margin-top:16px">
+      <div class="pillar"><h3>Nennwert</h3><span>Der Betrag, den der Staat am Ende zurückzahlt. Im Beispiel 100 €. Kurse werden in Prozent dieses Werts angegeben.</span></div>
+      <div class="pillar"><h3>Kupon</h3><span>Der feste Zins, gerechnet auf den Nennwert. 3 % bedeuten 3 € pro Jahr – egal, was später an der Börse passiert.</span></div>
+      <div class="pillar"><h3>Kurs</h3><span>Der aktuelle Preis der Anleihe an der Börse. Er kann über oder unter 100 % liegen.</span></div>
+      <div class="pillar"><h3>Rendite</h3><span>Was Sie pro Jahr tatsächlich verdienen, wenn Sie heute zum aktuellen Kurs kaufen und bis zum Ende behalten.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 KURS AN DER BÖRSE -->
+<section id="kurs" class="lm-section lm-soft">
+  <div class="container split">
+    <div class="split__narrow">
+      <div class="eyebrow">Schritt 2 · Preisbildung</div>
+      <h2 class="h2">Steigt der Zins, fällt der Kurs.</h2>
+    </div>
+    <div class="split__wide lm-body">
+      <p>Staatsanleihen werden nach der Ausgabe an der Börse gehandelt. Der Kurs entsteht dort aus Angebot und Nachfrage. Bei deutschen Bundeswertpapieren veröffentlicht die Bundesbank täglich einen Referenzpreis an der Frankfurter Wertpapierbörse.</p>
+      <p>Wichtigster Treiber ist das allgemeine Zinsniveau. So läuft das ab:</p>
+      <div class="lm-steps">
+        <div class="lm-step"><span class="lm-step__num">1</span><p>Sie besitzen eine alte Anleihe mit 3 % Kupon. Neue Anleihen bringen inzwischen 4 %.</p></div>
+        <div class="lm-step"><span class="lm-step__num">2</span><p>Niemand zahlt für Ihre 3-%-Anleihe noch 100 €, wenn es nebenan 4 % gibt.</p></div>
+        <div class="lm-step"><span class="lm-step__num">3</span><p>Ihre Anleihe wird nur verkäuflich, wenn ihr Preis sinkt – so weit, bis sich der Kauf für den Käufer genauso lohnt wie eine neue Anleihe.</p></div>
+        <div class="lm-step"><span class="lm-step__num">4</span><p>Umgekehrt gilt: Fallen die Zinsen, wird Ihre alte Anleihe mit dem höheren Kupon begehrter, und ihr Kurs steigt.</p></div>
+      </div>
+      <div class="lm-key" style="margin-top:12px"><strong>Wer bis zum Ende behält, bekommt 100 % zurück.</strong>Kursschwankungen treffen Sie nur, wenn Sie vorher verkaufen – oder wenn der Staat nicht zahlen kann.</div>
+      <p class="lm-note">Die Wippe oben auf der Seite zeigt den Zusammenhang zum Ausprobieren.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 STÜCKZINSEN -->
+<section id="stueckzinsen" class="lm-section">
+  <div class="container split">
+    <div class="split__narrow lm-body">
+      <div>
+        <div class="eyebrow">Schritt 3 · Kauf zwischendurch</div>
+        <h2 class="h2">Stückzinsen: Der Verkäufer bekommt seinen Anteil.</h2>
+      </div>
+      <p>Der Kupon wird meist einmal im Jahr ausgezahlt – an den, der die Anleihe an diesem Tag besitzt. Kaufen Sie mitten im Jahr, bekommen Sie später den vollen Jahreszins, obwohl Ihnen die Anleihe nur einen Teil des Jahres gehört hat.</p>
+      <p>Deshalb zahlen Sie dem Verkäufer beim Kauf die seit dem letzten Zinstermin aufgelaufenen Zinsen. Sie heißen <strong>Stückzinsen</strong>. Der Kurs selbst wird ohne sie angegeben.</p>
+    </div>
+    <div class="split__wide card lm-card--line lm-form">
+      <h3>Rechner: Was zahle ich beim Kauf?</h3>
+      <div>
+        <label for="nw">Nennwert in €</label>
+        <input id="nw" type="number" min="100" step="100" value="10000">
+        <label for="tg">Tage seit dem letzten Zinstermin: <span class="lm-out" id="tgv">180</span></label>
+        <input id="tg" type="range" min="0" max="364" step="1" value="180">
+        <div class="lm-share" aria-hidden="true"><span class="lm-share__bar" id="zlbar"></span><span class="lm-share__text" id="zltxt">Anteil Verkäufer</span></div>
+        <div class="lm-share__labels"><span>letzter Zinstermin</span><span>nächster Zinstermin</span></div>
+      </div>
+      <div class="lm-tiles">
+        <div class="lm-tile"><small>Kurswert bei 99,85 %</small><strong id="r1">–</strong></div>
+        <div class="lm-tile"><small>+ Stückzinsen (2,2 % Kupon)</small><strong id="r2">–</strong></div>
+        <div class="lm-tile lm-tile--accent"><small>= Sie zahlen</small><strong id="r3">–</strong></div>
+      </div>
+      <p class="lm-note">Echtes Beispiel aus dem Kursblatt der Bundesbank (Dezember 2026): Die Bundesschatzanweisung mit 2,2 % Kupon, fällig am 11.03.2027, notierte bei 99,845 %. Mit Stückzinsen waren 101,454 % zu zahlen. Der Rechner zählt vereinfacht mit 365 Tagen, ohne Kosten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 LAUFZEITEN -->
+<section id="laufzeit" class="lm-section lm-soft">
+  <div class="container">
+    <div class="split">
+      <div class="split__narrow">
+        <div class="eyebrow">Schritt 4 · Laufzeiten</div>
+        <h2 class="h2">Länger leihen kostet mehr Zins – und mehr Nerven.</h2>
+      </div>
+      <div class="split__wide lm-body">
+        <p>Wer sein Geld länger verleiht, verlangt meist einen höheren Zins: Die Zukunft ist unsicherer, Inflation und Zinsen können sich ändern. Trägt man die Renditen aller Laufzeiten nebeneinander auf, entsteht die <strong>Zinsstrukturkurve</strong>. Normalerweise steigt sie an. In manchen Phasen ist sie flach oder sogar umgekehrt – dann bringen kurze Laufzeiten mehr als lange.</p>
+      </div>
+    </div>
+    <div class="lm-grid2">
+      <div class="card">
+        <h3>Bundeswertpapiere: Rendite nach Laufzeit</h3>
+        <svg id="kurve" height="260" role="img" aria-label="Zinsstrukturkurve deutscher Bundeswertpapiere"></svg>
+        <p class="lm-note">5, 10 und 30 Jahre: Monatsendstand November 2026, Deutsche Bundesbank. 3 Monate: Bundesschatzanweisung, Kursblatt der Bundesbank, Dezember 2026.</p>
+      </div>
+      <div class="card">
+        <h3>Gleicher Zinsanstieg, unterschiedlich starker Kursrückgang</h3>
+        <p>So stark fällt der Kurs einer 3-%-Anleihe, wenn der Marktzins von 3 % auf 4 % steigt:</p>
+        <div class="lm-bars" id="dur"></div>
+        <p class="lm-note">Eigene Beispielrechnung. Je länger die Restlaufzeit, desto stärker reagiert der Kurs auf Zinsänderungen. Fachbegriff: Duration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 RATING -->
+<section id="rating" class="lm-section">
+  <div class="container split">
+    <div class="split__narrow lm-body">
+      <div>
+        <div class="eyebrow">Schritt 5 · Risiko einordnen</div>
+        <h2 class="h2">Ratings: Schulnoten für Schuldner.</h2>
+      </div>
+      <p>Ratingagenturen bewerten, wie wahrscheinlich es ist, dass ein Staat seine Schulden pünktlich und vollständig bezahlt. Die bekanntesten sind S&amp;P Global, Moody’s und Fitch; aus Europa kommt unter anderem Scope.</p>
+      <p>Die Skala reicht von AAA (beste Note) bis D (Zahlungsausfall). Wichtig ist die Grenze bei BBB–: Darüber spricht man von <strong>Investment Grade</strong>, darunter von spekulativen Anleihen, umgangssprachlich „Ramsch“. Viele Versicherungen und Fonds dürfen nur Anleihen oberhalb dieser Grenze kaufen. Ein Absturz darunter kann deshalb Verkäufe auslösen und den Kurs zusätzlich drücken.</p>
+      <div class="lm-key"><strong>Ein Rating ist eine Meinung, kein Versprechen.</strong>Agenturen können sich irren oder spät reagieren. Märkte preisen Risiken oft schon ein, bevor die Note geändert wird.</div>
+    </div>
+    <div class="split__wide card lm-card--line">
+      <h3>Ratingskala (Schreibweise S&amp;P/Fitch)</h3>
+      <div class="lm-ladder" id="ladder"></div>
+      <p class="lm-note">Einordnung nach Agenturangaben, Stand 2026: Deutschland AAA (Fitch, S&amp;P), Schweiz AAA, Rumänien BBB– (S&amp;P, Fitch). Griechenland: 2010 unter Investment Grade, 2012 Zahlungsausfall-Einstufung, seit 2023–2025 bei den großen Agenturen wieder Investment Grade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 WÄHRUNG -->
+<section id="waehrung" class="lm-section dark">
+  <div class="container split">
+    <div class="split__narrow lm-body">
+      <div>
+        <div class="eyebrow">Schritt 6 · Andere Währungen</div>
+        <h2 class="h2">Hoher Zins, schwache Währung – das kann sich aufheben.</h2>
+      </div>
+      <p>Eine Schweizer Staatsanleihe zahlt in Franken, eine rumänische Leu-Anleihe in Leu. Für Anlegerinnen und Anleger aus dem Euroraum zählt am Ende aber, wie viele Euro herauskommen. Ändert sich der Wechselkurs, kann das den Zinsvorteil vergrößern, verkleinern oder ganz aufzehren.</p>
+      <p>Hohe Zinsen in einer Währung gehen oft mit höherer Inflation einher – und Inflation schwächt eine Währung auf Dauer. Auch Rumänien gibt Anleihen in Euro aus. Bei einer siebenjährigen Euro-Anleihe vom März 2026 lag die Rendite bei 4,64 %, also deutlich unter der von Leu-Anleihen. Ein Teil des Unterschieds ist der Preis für das Währungsrisiko.</p>
+    </div>
+    <div class="split__wide chart-card lm-form">
+      <h3>Rechner: Ein Jahr in fremder Währung</h3>
+      <div>
+        <label for="fa">Anlage in €</label>
+        <input id="fa" type="number" min="100" step="100" value="10000">
+        <label for="fz">Zins der Fremdwährungsanleihe: <span class="lm-out" id="fzv">7,0 %</span></label>
+        <input id="fz" type="range" min="0" max="12" step="0.1" value="7">
+        <label for="fw">Wechselkurs nach einem Jahr: <span class="lm-out" id="fwv">–10 %</span></label>
+        <input id="fw" type="range" min="-25" max="25" step="1" value="-10">
+      </div>
+      <div class="lm-calc" id="fxcalc"></div>
+      <p class="lm-note">Vereinfachte Rechnung: Kurs der Anleihe unverändert, ohne Kosten und Steuern. Negativer Wert = die Fremdwährung verliert gegenüber dem Euro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 LÄNDERVERGLEICH -->
+<section id="laender" class="lm-section">
+  <div class="container">
+    <div class="split">
+      <div class="split__narrow">
+        <div class="eyebrow">Schritt 7 · Alles zusammen</div>
+        <h2 class="h2">Warum Länder so unterschiedlich viel zahlen.</h2>
+      </div>
+      <div class="split__wide lm-body">
+        <p>Jetzt lassen sich die Unterschiede erklären. Die Rendite einer zehnjährigen Staatsanleihe spiegelt vor allem drei Dinge: das Zinsniveau und die Inflation in der jeweiligen Währung, die Zahlungsfähigkeit des Staates (Rating) und das Vertrauen der Anleger.</p>
+      </div>
+    </div>
+    <div class="lm-grid2">
+      <div class="card lm-soft">
+        <h3>Rendite zehnjähriger Staatsanleihen</h3>
+        <div class="lm-bars" id="lv"></div>
+        <p class="lm-note">Stand: Ende November bzw. Anfang Dezember 2026, je nach Quelle; Renditen schwanken täglich. Quellen am Seitenende.</p>
+      </div>
+      <div>
+        <table class="lm-table lm-table--stack">
+          <thead><tr><th>Land</th><th>Währung</th><th>Rating</th><th>Warum so?</th></tr></thead>
+          <tbody>
+            <tr><td>Schweiz</td><td>Franken</td><td>AAA</td><td>Sehr niedrige Inflation, Leitzins 0 %, Franken gilt als sicherer Hafen.</td></tr>
+            <tr><td>Deutschland</td><td>Euro</td><td>AAA</td><td>Bester Schuldner im Euroraum; Zinsniveau der Europäischen Zentralbank.</td></tr>
+            <tr><td>Griechenland</td><td>Euro</td><td>Investment Grade</td><td>Gleiche Währung wie Deutschland; der Aufschlag ist der Preis für das höhere Risiko.</td></tr>
+            <tr><td>Rumänien</td><td>Leu</td><td>BBB–</td><td>Hohe Inflation und Haushaltsdefizit, Rating an der Grenze zum spekulativen Bereich, eigene Währung.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 GRIECHENLAND -->
+<section id="griechenland" class="lm-section dark">
+  <div class="container">
+    <div class="split">
+      <div class="split__narrow">
+        <div class="eyebrow">Schritt 8 · Wenn es schiefgeht</div>
+        <h2 class="h2">Griechenland: Als das Risiko eintrat.</h2>
+      </div>
+      <div class="split__wide lm-body">
+        <p>Hohe Renditen sind keine Belohnung, sondern ein Ausgleich für Risiko. In Griechenland wurde dieses Risiko Wirklichkeit. Im Frühjahr 2012 stiegen die Renditen zehnjähriger griechischer Anleihen auf über 35 %. Dann folgte die größte Umschuldung von Staatsschulden in der Geschichte.</p>
+      </div>
+    </div>
+    <div class="chart-card" style="margin-top:48px">
+      <div class="chart-card__head">
+        <span class="chart-card__label">Rendite zehnjähriger Staatsanleihen Griechenlands, Monatsdurchschnitt</span>
+        <span class="chart-card__topic">in %</span>
+      </div>
+      <svg id="gr" height="300" role="img" aria-label="Verlauf der griechischen Zehnjahresrendite 2009 bis 2026"></svg>
+      <p class="lm-note">Monatsdurchschnitte 2009–2023 nach OECD-Daten (FRED); November 2026 nach Euronews. Die Tageshöchststände lagen deutlich über den Monatsdurchschnitten.</p>
+    </div>
+    <div class="split" style="margin-top:48px">
+      <div class="split__narrow lm-timeline" id="tl"></div>
+      <div class="split__wide stack" style="gap:18px">
+        <div class="card">
+          <h3>Was die Gläubiger verloren</h3>
+          <p>Beim Schuldenschnitt im März 2012 verzichteten private Gläubiger auf 53,5 % des Nennwerts. Für den Rest erhielten sie neue Anleihen mit längerer Laufzeit und niedrigerem Zins. Betroffen waren Anleihen über rund 206 Mrd. € in privater Hand; etwa 96 % der Gläubiger stimmten zu.</p>
+          <p>Weil die Anleihen nach griechischem Recht ausgegeben waren, konnte Griechenland nachträglich Mehrheitsklauseln einführen. Dadurch wurde der Schnitt auch für diejenigen verbindlich, die nicht zugestimmt hatten.</p>
+        </div>
+        <div class="lm-key"><strong>Die Lehre</strong>Die Rendite zeigt, wie viel Risiko der Markt sieht. Wer eine hohe Rendite wählt, sollte wissen, wofür er bezahlt wird – und dass dieses Risiko eintreten kann.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 MERKE -->
+<section id="merke" class="lm-section dark" style="border-top:1px solid var(--line-dark)">
+  <div class="container split independence" style="padding-top:0;padding-bottom:0">
+    <div class="split__narrow">
+      <div class="eyebrow">Merke</div>
+      <h2 class="h2">Sechs Sätze zum Mitnehmen.</h2>
+    </div>
+    <div class="split__wide rules" id="rules"></div>
+  </div>
+</section>
+
+<!-- KONTAKT + FOOTER -->
+<footer id="kontakt" class="dark" style="border-top:1px solid var(--line-dark)">
+  <div class="container contact">
+    <div class="contact__head">
+      <h2>Wissen statt <span class="accent">Werbung.</span></h2>
+      <a href="index.html#mitgliedschaft" class="btn btn--accent btn--large">Gründungsmitglied werden</a>
+    </div>
+    <div>
+      <h3>Quellen</h3>
+      <ol class="lm-sources">
+        <li>Deutsche Bundesbank: Tägliche Rendite der börsennotierten Bundeswertpapiere, Pressemitteilung vom 15.12.2026. <a href="https://www.bundesbank.de/resource/blob/1018800/1517bcf1a76d34e71acd0b10a1cf25b5/472B63F073F071307366337C94F8C870/2026-12-15-rendite-download.pdf">PDF</a></li>
+        <li>Deutsche Bundesbank: Kurse und Renditen börsennotierter Bundeswertpapiere, Dezember 2026. <a href="https://www.bundesbank.de/resource/blob/972714/d619343b0b24ed20f5af6bd52404da5b/472B63F073F071307366337C94F8C870/2026-12-data.pdf">PDF</a></li>
+        <li>Trading Economics: Swiss Bond Yields Climb Toward 2-Month High, 16.11.2026. <a href="https://tradingeconomics.com/switzerland/government-bond-yield/news/601568">Link</a></li>
+        <li>Makrognosis: Romania 10-Year Government Bond Reference Yield (BNR-Fixing), 04.12.2026. <a href="https://makrognosis.robomacro.com/data/romania">Link</a></li>
+        <li>Romania Insider: Romania covers nearly half of 2026 external financing needs with FX bonds, 10.03.2026. <a href="https://www.romania-insider.com/index%2Ephp/romania-fx-bonds-march-2026">Link</a></li>
+        <li>Trading Economics: Romania Government Bond Rallies as S&amp;P Maintains Rating, 05.10.2026. <a href="https://tradingeconomics.com/romania/government-bond-yield/news/589550">Link</a></li>
+        <li>Fitch Ratings: Fitch Affirms Germany at 'AAA', 13.11.2026 (über Finanzagentur). <a href="https://www.deutsche-finanzagentur.de/fileadmin/user_upload/Finanzagentur/pdf/ratingberichte/20261113_Fitch_Ratings.pdf">PDF</a></li>
+        <li>LBBW Research: Germany’s AAA – for how much longer?, 18.09.2026 (Liste der AAA-Staaten). <a href="https://www.lbbw.de/article/to-the-point/germanys-aaa_angba12zz6_e.html">Link</a></li>
+        <li>Euronews: Griechenland leiht Geld günstiger als Italien und Frankreich, 26.11.2026. <a href="https://de.euronews.com/2026/11/26/griechenland-leiht-geld-gunstiger-als-italien-und-frankreich">Link</a></li>
+        <li>FRED / OECD: Long-Term Government Bond Yields, 10-Year, Greece (monatlich). <a href="https://fred.stlouisfed.org/data/IRLTLT01GRM156N">Link</a></li>
+        <li>Wirtschaftsdienst 6/2018: Schuldenerleichterungen für Griechenland – ein Überblick. <a href="https://www.wirtschaftsdienst.eu/inhalt/jahr/2018/heft/6/beitrag/schuldenerleichterungen-fuer-griechenland-ein-ueberblick.html">Link</a></li>
+        <li>Zeitschrift für das gesamte Kreditwesen 22/2012: Griechischer Schuldenschnitt. <a href="https://www.kreditwesen.de/sites/default/files/content/articledownloads/2015/09/zf_12_22_1175-1177.pdf">PDF</a></li>
+        <li>Sachverständigenrat, Arbeitspapier 06/2015 (Mehrheitsklauseln bei griechischen Anleihen). <a href="https://www.sachverstaendigenrat-wirtschaft.de/fileadmin/dateiablage/download/publikationen/arbeitspapier_06_2015.pdf">PDF</a></li>
+        <li>Moody’s: Greece sovereign crisis – case study, 20.10.2026. <a href="https://www.moodys.com/web/en/us/insights/resources/greece-mir-case-study-2026-10-20.pdf">PDF</a></li>
+      </ol>
+    </div>
+    <div class="footer-bar">
+      <span>Verein für Volkswirtschaftliche Bildung (in Gründung)</span>
+      <div class="footer-bar__links">
+        <a href="index.html">Startseite</a>
+        <a href="assets/Satzung-v2.pdf" download>Satzung (PDF)</a>
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+      </div>
+    </div>
+    <p class="disclaimer">Allgemeine Information zu Bildungszwecken. Keine Anlageberatung, keine Empfehlung zum Kauf oder Verkauf von Wertpapieren. Marktdaten mit Stand Ende 2026; sie ändern sich laufend. Beispielrechnungen sind vereinfacht und als solche gekennzeichnet.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const nf = (v, d = 2) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+const eur = v => nf(v, 2) + ' €';
+const price = (c, y, n) => { let p = 0; for (let t = 1; t <= n; t++) p += c / (1 + y) ** t; return p + 100 / (1 + y) ** n; };
+const C = { ink: '#0B1F33', line: '#2C4560', acc: '#FF7A3D', light: '#D5DEE8', faint: '#A9B6C6', muted: '#5B6B7C' };
+
+/* Wippe */
+function wippe() {
+  const y = +$('mz').value / 100, n = +$('lz').value, p = price(3, y, n);
+  $('mzv').textContent = nf(y * 100, 1) + ' %';
+  $('kurs').textContent = nf(p) + ' %';
+  const ang = Math.max(-16, Math.min(16, (p - 100) * -0.45));
+  const msg = p > 100.05 ? 'Zins gesunken → alte Anleihe ist mehr wert' : p < 99.95 ? 'Zins gestiegen → alte Anleihe ist weniger wert' : 'Marktzins = Kupon → Kurs 100 %';
+  $('wippe').innerHTML = `
+    <polygon points="210,176 186,206 234,206" fill="${C.line}"/>
+    <g transform="rotate(${ang} 210 176)">
+      <rect x="14" y="166" width="392" height="12" rx="6" fill="${C.light}"/>
+      <rect x="24" y="88" width="136" height="76" rx="14" fill="${C.acc}"/>
+      <text x="92" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="${C.ink}">Marktzins</text>
+      <text x="92" y="146" text-anchor="middle" font-size="22" font-weight="600" fill="${C.ink}">${nf(y * 100, 1)} %</text>
+      <rect x="260" y="88" width="136" height="76" rx="14" fill="#12293F" stroke="${C.light}" stroke-width="2"/>
+      <text x="328" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="${C.light}">Kurs</text>
+      <text x="328" y="146" text-anchor="middle" font-size="22" font-weight="600" fill="#fff">${nf(p, 1)} %</text>
+    </g>
+    <text x="210" y="30" text-anchor="middle" font-size="15" fill="${C.faint}">${msg}</text>`;
+}
+['mz', 'lz'].forEach(i => $(i).addEventListener('input', wippe));
+
+/* Stückzinsen */
+function stueckzinsen() {
+  const n = Math.max(0, +$('nw').value || 0), d = +$('tg').value;
+  const kw = n * 0.99845, z = n * 0.022 * d / 365;
+  $('tgv').textContent = d;
+  $('zlbar').style.width = (d / 365 * 100) + '%';
+  $('zltxt').textContent = 'Anteil Verkäufer: ' + d + ' von 365 Tagen';
+  $('r1').textContent = eur(kw); $('r2').textContent = eur(z); $('r3').textContent = eur(kw + z);
+}
+['nw', 'tg'].forEach(i => $(i).addEventListener('input', stueckzinsen));
+
+/* Kursrückgang nach Laufzeit */
+const durs = [2, 5, 10, 30].map(n => ({ n, v: 100 - price(3, 0.04, n) }));
+const mx = Math.max(...durs.map(d => d.v));
+$('dur').innerHTML = durs.map(d => `<div class="lm-bar"><span>${d.n} Jahre</span><span class="lm-bar__track"><span class="lm-bar__fill" style="width:${d.v / mx * 100}%"></span></span><span class="lm-bar__val">–${nf(d.v, 1)} %</span></div>`).join('');
+
+/* Zinsstrukturkurve */
+const curve = [{ t: 0.25, y: 2.77, l: '3 Mon.' }, { t: 5, y: 3.10, l: '5 J.' }, { t: 10, y: 3.26, l: '10 J.' }, { t: 30, y: 3.66, l: '30 J.' }];
+const kurve = $('kurve');
+function drawKurve() {
+  const W = kurve.clientWidth || 500, H = 260, L = 44, R = 24, T = 24, B = 40;
+  const x = t => L + Math.sqrt(t) / Math.sqrt(30) * (W - L - R), y = v => T + (4 - v) / 1.5 * (H - T - B);
+  let s = `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="${C.line}" stroke-width="1.5"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="${C.line}" stroke-width="1.5"/>`;
+  [2.5, 3, 3.5, 4].forEach(v => s += `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="${C.muted}">${nf(v, 1)}</text>`);
+  s += `<polyline points="${curve.map(p => x(p.t) + ',' + y(p.y)).join(' ')}" fill="none" stroke="${C.acc}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  curve.forEach((p, i) => {
+    s += `<circle cx="${x(p.t)}" cy="${y(p.y)}" r="6" fill="${C.acc}"/>`;
+    s += `<text x="${x(p.t)}" y="${H - B + 20}" text-anchor="middle" font-size="12" fill="${C.muted}">${p.l}</text>`;
+    s += `<text x="${x(p.t) + (i === 3 ? -8 : 0)}" y="${y(p.y) - 14}" text-anchor="${i === 3 ? 'end' : 'middle'}" font-size="13" font-weight="600" fill="${C.ink}">${nf(p.y)} %</text>`;
+  });
+  s += `<text x="${W - R}" y="${H - 6}" text-anchor="end" font-size="12" fill="${C.muted}">Restlaufzeit</text>`;
+  kurve.innerHTML = s;
+}
+const roKurve = new ResizeObserver(drawKurve); roKurve.observe(kurve);
+
+/* Ratingskala */
+const lad = [['AAA', 'Höchste Bonität', 'Deutschland, Schweiz'], ['AA', 'Sehr gute Bonität', ''], ['A', 'Gute Bonität', ''], ['BBB', 'Mittlere Bonität', 'Rumänien (BBB–), Griechenland heute'], ['BB', 'Spekulativ', ''], ['B', 'Hoch spekulativ', ''], ['CCC–C', 'Ausfall droht', ''], ['SD/D', 'Zahlungsausfall', 'Griechenland 2012']];
+$('ladder').innerHTML = lad.map((r, i) => (i === 4 ? '<div class="lm-cut">Grenze Investment Grade (BBB–)</div>' : '') + `<div class="lm-rung${i < 4 ? ' lm-rung--ig' : ''}"><b>${r[0]}</b><span>${r[1]}${r[2] ? ' · <em>' + r[2] + '</em>' : ''}</span></div>`).join('');
+
+/* Währungsrechner */
+function fx() {
+  const a = Math.max(0, +$('fa').value || 0), z = +$('fz').value / 100, w = +$('fw').value / 100;
+  $('fzv').textContent = nf(z * 100, 1) + ' %';
+  $('fwv').textContent = (w > 0 ? '+' : w < 0 ? '–' : '') + Math.abs(w * 100) + ' %';
+  const fw = a * (1 + z), g = fw * (1 + w) - a, sign = v => (v < 0 ? '–' : '+');
+  $('fxcalc').innerHTML = `<div><span>Zinsertrag in Fremdwährung (umgerechnet zum Startkurs)</span><span class="lm-out">${eur(a * z)}</span></div>`
+    + `<div><span>Wechselkurseffekt</span><span class="lm-out">${sign(fw * w) + eur(Math.abs(fw * w))}</span></div>`
+    + `<div><span>Ergebnis in Euro nach einem Jahr</span><span class="lm-out" style="color:${g < 0 ? C.acc : '#fff'}">${sign(g) + eur(Math.abs(g))} (${sign(g) + nf(Math.abs(a ? g / a * 100 : 0), 1)} %)</span></div>`;
+}
+['fa', 'fz', 'fw'].forEach(i => $(i).addEventListener('input', fx));
+
+/* Ländervergleich */
+const lv = [['Schweiz', 'CHF · AAA', 0.58, 2], ['Deutschland', 'EUR · AAA', 3.26, 2], ['Griechenland', 'EUR · Investment Grade', 4.15, 2], ['Rumänien', 'RON · BBB–', 7.1, 1]];
+$('lv').innerHTML = lv.map(r => `<div class="lm-bar lm-bar--country"><span class="lm-bar__name">${r[0]}<small>${r[1]}</small></span><span class="lm-bar__track"><span class="lm-bar__fill" style="width:${r[2] / 8 * 100}%"></span></span><span class="lm-bar__val">${nf(r[2], r[3])} %</span></div>`).join('');
+
+/* Griechenland-Chart */
+const gd = [['12/09', 5.49], ['04/10', 7.83], ['07/10', 10.34], ['09/10', 11.34], ['10/10', 9.57], ['09/11', 17.78], ['12/11', 21.14], ['01/12', 25.91], ['02/12', 29.24], ['03/12', 19.06], ['06/12', 27.82], ['09/12', 20.91], ['12/12', 13.33], ['04/13', 11.58]];
+const gr = $('gr');
+function drawGr() {
+  const W = gr.clientWidth || 700, H = 300, L = 36, R = 16, T = 24, B = 44, nar = W < 520, mid = W - R - Math.min(170, W * 0.3);
+  const xi = i => L + i / (gd.length - 1) * (mid - L - 20), y = v => T + (32 - v) / 32 * (H - T - B);
+  let s = `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="${C.line}" stroke-width="1.5"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="${C.line}" stroke-width="1.5"/>`;
+  [0, 10, 20, 30].forEach(v => s += `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="${C.faint}">${v}</text><line x1="${L}" y1="${y(v)}" x2="${W - R}" y2="${y(v)}" stroke="${C.line}" stroke-width="0.5" stroke-dasharray="2 6"/>`);
+  s += `<polyline points="${gd.map((p, i) => xi(i) + ',' + y(p[1])).join(' ')}" fill="none" stroke="${C.acc}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const pk = 8, ps = 9;
+  s += `<circle cx="${xi(pk)}" cy="${y(29.24)}" r="6" fill="${C.acc}"/><text x="${nar ? L + 8 : xi(pk) - 10}" y="${y(29.24) - (nar ? 14 : 6)}" text-anchor="${nar ? 'start' : 'end'}" font-size="13" font-weight="600" fill="#fff">Feb. 2012: 29,2 %</text>`;
+  s += `<line x1="${xi(ps)}" y1="${T}" x2="${xi(ps)}" y2="${H - B}" stroke="${C.faint}" stroke-width="1.5" stroke-dasharray="6 6"/><text x="${xi(ps) + 8}" y="${H - B - 10}" font-size="12" fill="${C.faint}">${nar ? 'Schnitt' : 'Schuldenschnitt'}</text>`;
+  (nar ? [0, 9] : [0, 3, 9]).forEach(i => s += `<text x="${xi(i)}" y="${H - B + 20}" text-anchor="middle" font-size="12" fill="${C.faint}">${gd[i][0]}</text>`);
+  const xe = W - R - (nar ? 10 : 40);
+  s += `<line x1="${mid}" y1="${y(4.22)}" x2="${xe}" y2="${y(4.15)}" stroke="${C.faint}" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="${mid}" cy="${y(4.22)}" r="5" fill="${C.faint}"/><circle cx="${xe}" cy="${y(4.15)}" r="7" fill="${C.acc}"/>`;
+  s += `<text x="${xe}" y="${y(4.15) - 16}" text-anchor="end" font-size="13" font-weight="600" fill="#fff">Nov. 2026: 4,15 %</text><text x="${mid}" y="${H - B + 20}" text-anchor="middle" font-size="12" fill="${C.faint}">12/22</text><text x="${xe}" y="${H - B + 20}" text-anchor="middle" font-size="12" fill="${C.faint}">11/26</text>`;
+  if (!nar) s += `<text x="${(mid + xe) / 2}" y="${y(4.2) + 28}" text-anchor="middle" font-size="12" fill="${C.faint}">Zeitachse gekürzt</text>`;
+  gr.innerHTML = s;
+}
+const roGr = new ResizeObserver(drawGr); roGr.observe(gr);
+
+/* Zeitleiste */
+const tl = [['Okt. 2009', 'Die neue Regierung korrigiert das Haushaltsdefizit drastisch nach oben. Das Vertrauen der Anleger bricht ein.'], ['Apr. 2010', 'S&P stuft griechische Anleihen unter Investment Grade herab.'], ['Mai 2010', 'Erstes Hilfsprogramm von EU und Internationalem Währungsfonds.'], ['März 2012', 'Schuldenschnitt: Private Gläubiger verzichten auf 53,5 % des Nennwerts. Die Schuldenquote sinkt von 161 % auf 124 % der Wirtschaftsleistung.'], ['Juli 2015', 'Kapitalverkehrskontrollen und Referendum über die Hilfsauflagen.'], ['Aug. 2022', 'Ende der verstärkten Überwachung durch die EU.'], ['März 2025', 'Moody’s stuft Griechenland wieder als Investment Grade ein.'], ['Nov. 2026', 'Die Zehnjahresrendite liegt mit 4,15 % unter der Italiens und Frankreichs.']];
+$('tl').innerHTML = tl.map(e => `<div class="lm-event"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('');
+
+/* Merksätze (Stil wie „Unabhängigkeit“ auf der Startseite) */
+const rules = [['Kurs und Zins bewegen sich gegenläufig.', 'Steigen die Marktzinsen, fallen die Kurse bestehender Anleihen – und umgekehrt.'], ['Bis zum Ende halten heißt: 100 % zurück.', 'Zwischenzeitliche Kursschwankungen treffen nur, wer vorher verkauft – sofern der Staat zahlt.'], ['Beim Kauf zahlen Sie Stückzinsen.', 'Sie gleichen dem Verkäufer den Zins aus, der ihm bis zum Verkauf zusteht.'], ['Lange Laufzeit, größere Schwankung.', 'Je länger die Restlaufzeit, desto stärker reagiert der Kurs auf Zinsänderungen.'], ['Fremde Währung, zusätzliches Risiko.', 'Ein Zinsvorteil kann durch Wechselkursverluste aufgezehrt werden.'], ['Hohe Rendite heißt hohes Risiko.', 'Ratings und Renditen zeigen es an. Griechenland zeigt, dass dieses Risiko eintreten kann.']];
+$('rules').innerHTML = rules.map((r, i) => `<div class="rule"><span class="rule__num">0${i + 1}</span><div><h3>${r[0]}</h3><p>${r[1]}</p></div></div>`).join('');
+
+/* Tabellenzellen für die Handyansicht beschriften */
+for (const t of document.querySelectorAll('.lm-table--stack')) {
+  const heads = [...t.tHead.rows[0].cells].map(c => c.textContent);
+  for (const row of t.tBodies[0].rows) [...row.cells].forEach((c, i) => c.dataset.l = heads[i] || '');
+}
+
+wippe(); stueckzinsen(); fx();
+}
+</script>
+</body>
+</html>
